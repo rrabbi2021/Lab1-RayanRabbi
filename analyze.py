@@ -1,15 +1,19 @@
+import os
 from azure.cognitiveservices.vision.computervision import ComputerVisionClient
 from msrest.authentication import CognitiveServicesCredentials
 from azure.cognitiveservices.vision.computervision.models import OperationStatusCodes
 import time
 
-endpoint = "ENTER ENDPOINT HERE"
-key = "ENTER KEY HERE"
+AZURE_CV_ENDPOINT = os.getenv("AZURE_CV_ENDPOINT")
+AZURE_CV_KEY = os.getenv("AZURE_CV_KEY")
 
-credentials = CognitiveServicesCredentials(key)
+if not AZURE_CV_ENDPOINT or not AZURE_CV_KEY:
+    raise RuntimeError("Missing AZURE_CV_ENDPOINT or AZURE_CV_KEY")
+
+credentials = CognitiveServicesCredentials(AZURE_CV_KEY)
 
 client = ComputerVisionClient(
-    endpoint=endpoint,
+    endpoint=AZURE_CV_ENDPOINT,
     credentials=credentials
 )
 
